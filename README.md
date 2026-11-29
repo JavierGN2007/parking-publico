@@ -31,3 +31,13 @@ java -cp out parking.Nivel4Monitor
 ```
 
 Cada nivel termina con unas líneas `OK` / `ERROR` que comprueban si el parking ha funcionado. Ejecuta cada nivel **varias veces**: con hilos, cada ejecución es distinta.
+
+## Capturas
+#### Nivel 2 (`Nivel2Synchronized`)
+![Cierre Nivel 2 en OK](capturas/nivel2.png)
+
+#### Nivel 3 (`Nivel3Semaforos`)
+![Cierre Nivel 3 en OK](capturas/nivel3.png)
+
+#### Nivel 4 (`Nivel4Monitor`)
+![Cierre Nivel 4 en OK](capturas/nivel4.png)
