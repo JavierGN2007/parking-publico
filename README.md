@@ -41,3 +41,12 @@ Cada nivel termina con unas líneas `OK` / `ERROR` que comprueban si el parking 
 
 #### Nivel 4 (`Nivel4Monitor`)
 ![Cierre Nivel 4 en OK](capturas/nivel4.png)
+
+## Tabla de estados
+
+| Nivel | Clase principal | Sincronización / Mecanismo | Resultado observado | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| Nivel 1 | `Nivel1SinControl` | Sin control (condición de carrera) | Se superan las plazas, salen plazas negativas y la caja falla | Completado |
+| Nivel 2 | `Nivel2Synchronized` | Métodos `synchronized` | Todo en `OK`; aparcan 3 coches y 5 se van sin esperar | OK |
+| Nivel 3 | `Nivel3Semaforos` | `Semaphore(PLAZAS, true)`, `Semaphore(1)` y `Caja` sincronizada | Los coches esperan su turno, el impaciente se va a los 400 ms y todo sale `OK` | OK |
+| Nivel 4 | `Nivel4Monitor` | `synchronized` + `while` + `wait()` + `notifyAll()` | Aparcan los 8 coches, el panel muestra los estados y todo sale `OK` | OK |
